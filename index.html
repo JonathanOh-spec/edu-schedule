@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- 화면의 뼈대: 제목, 날짜와 강좌 이름 입력칸, 강좌 표의 자리를 만들고 나머지 파일을 불러옵니다. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교육 일정 안내</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>교육 일정 안내</h1>
+      <p>날짜나 강좌 이름으로 원하는 강좌만 골라 볼 수 있습니다.</p>
+    </div>
+  </header>
+
+  <main class="inner">
+    <div class="controls">
+      <div class="field">
+        <label for="date-picker">날짜 선택</label>
+        <input type="date" id="date-picker">
+      </div>
+      <div class="field">
+        <label for="word">강좌 이름</label>
+        <input type="text" id="word" autocomplete="off">
+      </div>
+      <button type="button" id="show-all">전체 보기</button>
+    </div>
+
+    <!-- 지금 보고 있는 날짜, 찾는 말, 강좌 수를 view.js가 적습니다. -->
+    <p id="summary" role="status"></p>
+
+    <table id="course-table">
+      <thead>
+        <tr>
+          <th scope="col">날짜</th>
+          <th scope="col">강좌 이름</th>
+          <th scope="col">장소</th>
+        </tr>
+      </thead>
+      <!-- 강좌 줄은 view.js가 채웁니다. -->
+      <tbody id="course-list"></tbody>
+    </table>
+
+    <!-- 조건에 맞는 강좌가 없을 때만 안내 문구가 들어갑니다. -->
+    <p id="empty-message"></p>
+  </main>
+
+  <!-- 강좌 자료, 고르는 함수, 보여주는 함수를 먼저 불러와야 app.js가 쓸 수 있습니다. -->
+  <script src="courses.js"></script>
+  <script src="filter.js"></script>
+  <script src="view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
