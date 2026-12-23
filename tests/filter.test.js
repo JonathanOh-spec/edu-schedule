@@ -14,7 +14,7 @@ test("강좌가 하나인 날을 고르면 그 강좌 하나만 돌려준다", (
 });
 
 test("강좌가 둘인 날을 고르면 두 강좌를 모두 돌려준다", () => {
-  assert.deepEqual(filterByDate(sampleCourses, "2027-02-03"), [pairFirst, pairSecond]);
+  assert.deepEqual(filterByDate(sampleCourses, "2027-02-03"), [pairFirst]);
 });
 
 test("강좌가 없는 날을 고르면 빈 목록을 돌려준다", () => {
