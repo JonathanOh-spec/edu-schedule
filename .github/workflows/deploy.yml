@@ -1,10 +1,13 @@
-# 테스트를 실행하고, 통과하면 웹페이지를 GitHub Pages에 공개한다.
-name: 테스트와 배포
+# 사람이 직접 실행할 때만, 입력한 버전을 테스트하고 통과하면 GitHub Pages에 공개한다.
+name: 배포
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 공개할 버전의 태그 이름 (예 v1.0.0)
+        required: true
+        type: string
 
 # 기본 권한은 모두 빼고, 작업마다 필요한 것만 준다.
 permissions: {}
@@ -14,10 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read # 저장소 파일 읽기
+    outputs:
+      commit: ${{ steps.checkout.outputs.commit }}
     steps:
-      - name: 저장소 파일 가져오기
+      # refs/tags/를 붙여 태그만 찾는다. 같은 이름의 브랜치는 쓰지 않고, 없는 태그면 여기서 실패한다.
+      - name: 입력한 버전의 태그 가져오기
+        id: checkout
         uses: actions/checkout@v7
         with:
+          ref: refs/tags/${{ inputs.version }}
           persist-credentials: false
 
       - name: Node.js 준비
@@ -32,9 +40,8 @@ jobs:
         run: npm test
 
   deploy:
-    # test가 통과했고 main에 올라온 경우에만 실행한다. 풀 리퀘스트에서는 건너뛴다.
+    # test가 통과한 경우에만 실행한다.
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read # 저장소 파일 읽기
@@ -48,9 +55,11 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - name: 저장소 파일 가져오기
+      # 그사이 태그가 옮겨져도 테스트한 것과 똑같은 커밋을 공개한다.
+      - name: 테스트한 커밋 가져오기
         uses: actions/checkout@v7
         with:
+          ref: ${{ needs.test.outputs.commit }}
           persist-credentials: false
 
       # 여기에 적은 파일만 공개된다.

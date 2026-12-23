@@ -1,0 +1,32 @@
+# main에 올라오거나 풀 리퀘스트가 생기면 테스트를 실행한다. 공개는 하지 않는다.
+name: 테스트
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 기본 권한은 모두 빼고, 작업마다 필요한 것만 준다.
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # 저장소 파일 읽기
+    steps:
+      - name: 저장소 파일 가져오기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Node.js 준비
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: 테스트 도구 설치
+        run: npm ci
+
+      - name: 테스트 실행
+        run: npm test
