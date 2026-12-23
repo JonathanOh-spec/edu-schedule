@@ -195,3 +195,23 @@ test("'전체 보기'를 누르면 두 입력칸이 비고 강좌 5개가 보인
   assert.equal(countVisibleCourses(window), 5);
   assert.equal(readEmptyMessage(window), "");
 });
+
+test("맨 아래에 일정이 바뀔 수 있다는 안내가 있다", async (t) => {
+  const window = await openPage(t);
+  const footer = window.document.querySelector("main + footer");
+
+  assert.ok(footer, "본문(main) 바로 뒤에 footer가 있어야 합니다.");
+  assert.equal(footer.textContent.trim(), "일정은 바뀔 수 있으니 신청 전에 확인해 주세요.");
+
+  // 안내 뒤에는 화면에 보이지 않는 script만 올 수 있습니다.
+  const after = [...window.document.querySelectorAll("footer ~ *")].map((element) => element.tagName);
+  assert.deepEqual(after.filter((name) => name !== "SCRIPT"), []);
+});
+
+test("휴대전화 화면 폭에 맞추는 설정이 있다", async (t) => {
+  const window = await openPage(t);
+  const viewport = window.document.querySelector('meta[name="viewport"]');
+
+  assert.ok(viewport, "viewport 설정이 있어야 합니다.");
+  assert.match(viewport.content, /width=device-width/);
+});
