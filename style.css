@@ -193,6 +193,15 @@ td:last-child {
   text-align: center;
 }
 
+/* 맨 아래 안내: 휴대전화에서도 본문과 같은 글자 크기로 보여줍니다. */
+footer {
+  padding-bottom: 32px;
+}
+
+footer p {
+  margin: 0;
+}
+
 /* 휴대전화처럼 좁은 화면 */
 @media (max-width: 480px) {
   header {
